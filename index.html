@@ -1,1 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltStream — Electro-Commerce & Cozy Tech Video Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            void: '#090b10',
+            surface: '#11151f',
+            card: '#161b28',
+            border: '#232a3d',
+            cyanPulse: '#06b6d4',
+            amberWarm: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom sleek scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1017; }
+    ::-webkit-scrollbar-thumb { background: #263047; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
 
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(6, 182, 212, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.35); }
+    }
+    .glow-badge { animation: pulseGlow 3.5s infinite ease-in-out; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0b0e16]/95 backdrop-blur-md border-b border-slate-800/80 px-3 lg:px-5 py-2.5 flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-amber-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+        <svg class="w-5 h-5 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M13 2L3 14h7v8l10-12h-7l0-8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-cyan-200 to-amber-200 bg-clip-text text-transparent">VoltStream</span>
+          <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Live Shop</span>
+        </div>
+        <p class="text-[10px] text-slate-400 hidden sm:block">1,000 Brand Channels • 10,000 Electro Products</p>
+      </div>
+    </div>
+
+    <!-- Global Search across 1,000 Channels & 10,000 Products -->
+    <div class="flex-1 max-w-2xl relative">
+      <div class="flex items-center bg-[#141926] border border-slate-700/80 focus-within:border-cyan-400 rounded-full px-3.5 py-1.5 transition">
+        <svg class="w-4 h-4 text-slate-400 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="globalSearchInput" type="text" placeholder="Search 10,000 products, 1,000 channels, heaters, phones, espresso..."
+          class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <button id="clearSearchBtn" class="hidden text-xs text-slate-400 hover:text-white px-2">✕</button>
+        <span class="hidden md:inline-flex items-center text-[11px] text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-2.5 py-0.5 rounded-full ml-2 shrink-0" id="searchCounterBadge">
+          6,500+ Videos
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Controls: Currency Switcher, Channels Explorer, Cart -->
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Currency Selector -->
+      <div class="flex items-center bg-[#141926] border border-slate-700/80 rounded-xl p-0.5 text-xs font-semibold">
+        <button onclick="setCurrency('USD')" id="curr-USD" class="curr-btn px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 transition">USD $</button>
+        <button onclick="setCurrency('BDT')" id="curr-BDT" class="curr-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition">BDT ৳</button>
+        <button onclick="setCurrency('INR')" id="curr-INR" class="curr-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition">INR ₹</button>
+      </div>
+
+      <!-- 1,000 Channels Explorer Trigger -->
+      <button onclick="openChannelsModal()" class="hidden sm:flex items-center gap-1.5 bg-[#161d2e] hover:bg-[#1e273d] border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>1,000 Channels</span>
+      </button>
+
+      <!-- Cart / Checkout Button -->
+      <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg shadow-cyan-500/20 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span class="hidden md:inline">Cart & Pay</span>
+        <span id="headerCartBadge" class="bg-slate-950 text-cyan-300 text-[11px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CATEGORY QUICK BAR -->
+  <div class="bg-[#0d111a] border-b border-slate-800/70 px-3 lg:px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Zones:</span>
+    <div id="categoryPillsContainer" class="flex items-center gap-2"></div>
+  </div>
+
+  <!-- MAIN 3-COLUMN ARCHITECTURE:
+       LEFT: Video Suggestions & Product Showcase Feed
+       CENTER: Interactive Video Player Showcase + Shop Items in Video + Channel & Reviews
+       RIGHT: Main Navigation Sidebar & Quick Order/Payment Hub -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 lg:p-4 max-w-[1920px] w-full mx-auto">
+
+    <!-- LEFT COLUMN (3 cols on xl, 4 on lg): SUGGESTED VIDEOS FEED -->
+    <aside class="lg:col-span-4 xl:col-span-3 order-2 lg:order-1 flex flex-col bg-[#10141f] border border-slate-800/80 rounded-2xl overflow-hidden lg:h-[calc(100vh-118px)] lg:sticky lg:top-[106px]">
+      <div class="p-3 border-b border-slate-800/80 flex items-center justify-between bg-[#131826]">
+        <div>
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <span class="text-cyan-400">▶</span> Suggested Showcases
+          </h2>
+          <p id="feedSubtitle" class="text-[11px] text-slate-400">Showing live product demos</p>
+        </div>
+        <select id="sortFeedSelect" onchange="applyFiltersAndRender()" class="bg-[#1b2234] border border-slate-700 text-[11px] text-slate-200 rounded-lg px-2 py-1 focus:outline-none">
+          <option value="featured">Trending Now</option>
+          <option value="priceLow">Price: Low → High</option>
+          <option value="priceHigh">Price: High → Low</option>
+          <option value="views">Most Watched</option>
+        </select>
+      </div>
+
+      <!-- Scrollable Video List -->
+      <div id="suggestedVideosList" class="flex-1 overflow-y-auto p-2.5 space-y-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Pagination / Load More Footer -->
+      <div class="p-2.5 border-t border-slate-800/80 bg-[#131826] flex items-center justify-between text-xs">
+        <span id="paginationInfo" class="text-slate-400 text-[11px]">Page 1</span>
+        <div class="flex gap-1.5">
+          <button onclick="changeFeedPage(-1)" id="prevPageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 font-medium">Prev</button>
+          <button onclick="changeFeedPage(1)" id="nextPageBtn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-medium">Next 24</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER / MAIN STAGE (6 cols on xl, 8 on lg): INTERACTIVE VIDEO PLAYER & SHOPPABLE SHOWCASE -->
+    <section class="lg:col-span-8 xl:col-span-6 order-1 lg:order-2 flex flex-col gap-4">
+
+      <!-- VIDEO PLAYER CONTAINER -->
+      <div class="bg-[#10141f] border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+        <!-- Interactive Animated Canvas Stage -->
+        <div class="relative aspect-video w-full bg-slate-950 overflow-hidden group select-none">
+          <canvas id="productVideoCanvas" class="w-full h-full block cursor-pointer" onclick="togglePlayPause()"></canvas>
+
+          <!-- Top-Left Live Showcase Overlay Badge -->
+          <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
+            <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-bold text-cyan-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+              4K HDR PRODUCT DEMO
+            </span>
+            <span id="playerCategoryBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 backdrop-blur-md border border-amber-400/30 text-[11px] font-semibold text-amber-200">
+              Smart Living
+            </span>
+          </div>
+
+          <!-- Top-Right Quick Floating Buy Pill inside Player -->
+          <button onclick="quickBuyMainProduct()" class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg flex items-center gap-1.5 transition transform hover:scale-105">
+            <span>⚡ Instant Buy</span>
+            <span id="playerFloatingPrice">$129.00</span>
+          </button>
+
+          <!-- Center Big Play/Pause Indicator (fades out when playing) -->
+          <button id="centerPlayOverlay" onclick="togglePlayPause()" class="hidden absolute inset-0 m-auto w-16 h-16 rounded-full bg-cyan-500/90 text-slate-950 flex items-center justify-center shadow-2xl shadow-cyan-500/40 hover:scale-110 transition">
+            <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+
+          <!-- Bottom Player Controls Bar -->
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent pt-8 pb-2.5 px-3.5 flex flex-col gap-2">
+            <!-- Scrubber -->
+            <div class="w-full flex items-center gap-2">
+              <input id="videoProgressSlider" type="range" min="0" max="100" value="0" oninput="scrubVideo(this.value)"
+                class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-200">
+              <div class="flex items-center gap-3">
+                <button onclick="togglePlayPause()" id="playPauseBtn" class="hover:text-cyan-400 font-bold flex items-center gap-1">
+                  <span id="playPauseIcon">⏸</span>
+                </button>
+                <button onclick="playNextVideo()" class="hover:text-cyan-400" title="Next Showcase">⏭</button>
+                <button onclick="toggleMute()" id="muteBtn" class="hover:text-cyan-400">🔊</button>
+                <span id="videoTimeDisplay" class="font-mono text-[11px] text-slate-300">00:14 / 02:45</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline text-[11px] text-amber-300 font-medium">✨ Interactive 360° Spec View</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-bold text-cyan-300">60 FPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO TITLE, CHANNEL INFO & ENGAGEMENT BAR -->
+        <div class="p-4 border-b border-slate-800/80">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+            <h1 id="activeVideoTitle" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+              Loading Showcase...
+            </h1>
+            <span id="activeVideoSku" class="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-1 rounded-lg">SKU #VT-0001</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <!-- Channel Identity -->
+            <div class="flex items-center gap-3">
+              <div id="activeChannelAvatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-cyan-500 to-amber-500 flex items-center justify-center font-extrabold text-slate-950 text-sm shrink-0 shadow-md">
+                VS
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="inspectCurrentChannel()" id="activeChannelName" class="font-bold text-sm text-white hover:text-cyan-400 transition text-left">
+                    Brand Channel
+                  </button>
+                  <span class="text-cyan-400 text-xs" title="Verified Official Brand">✔</span>
+                </div>
+                <p id="activeChannelMeta" class="text-xs text-slate-400">1.2M subscribers • 8 showcase videos</p>
+              </div>
+              <button id="subscribeBtn" onclick="toggleSubscribe()" class="ml-2 px-4 py-1.5 rounded-full bg-white text-slate-950 hover:bg-cyan-300 font-bold text-xs transition">
+                Subscribe
+              </button>
+            </div>
+
+            <!-- Action Pills: Like, Share, Inspect Channel -->
+            <div class="flex items-center gap-2">
+              <button onclick="toggleLikeVideo()" id="likeVideoBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#182032] hover:bg-[#212c44] border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                <span>👍</span>
+                <span id="activeVideoLikes">14.2K</span>
+              </button>
+              <button onclick="inspectCurrentChannel()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#182032] hover:bg-[#212c44] border border-slate-700 text-xs font-semibold text-cyan-300 transition">
+                <span>📺 Channel Store</span>
+              </button>
+              <button onclick="copyShareLink()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#182032] hover:bg-[#212c44] border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                <span>🔗 Share</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOP ITEMS FEATURED IN THIS VIDEO (DIRECT E-COMMERCE HOT-BAR) -->
+        <div class="p-4 bg-gradient-to-r from-[#121929] via-[#151d30] to-[#191624]">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold">SHOP THIS VIDEO</span>
+              <h3 class="text-sm font-bold text-white">Featured Electro-Products & Bundle Deals</h3>
+            </div>
+            <span class="text-[11px] text-emerald-400 font-semibold">● Global & Local Express Delivery</span>
+          </div>
+
+          <div id="videoFeaturedProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated with Main Product + Companion Bundle Product -->
+          </div>
+        </div>
+      </div>
+
+      <!-- DESCRIPTION, SPECS & LIVE BUYER REVIEWS -->
+      <div class="bg-[#10141f] border border-slate-800/80 rounded-2xl p-4 space-y-4">
+        <div class="bg-[#151b2b] rounded-xl p-3.5 border border-slate-800">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-300 mb-1.5">
+            <span id="activeVideoViews">248,910 views</span>
+            <span>•</span>
+            <span id="activeVideoDate">Premiered 2 days ago</span>
+            <span>•</span>
+            <span class="text-amber-300">★ 4.9 Verified Buyer Rating</span>
+          </div>
+          <p id="activeVideoDescription" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Product showcase description...
+          </p>
+          <div id="activeProductSpecsTags" class="flex flex-wrap gap-1.5 mt-3"></div>
+        </div>
+
+        <!-- Interactive Verified Buyer Q&A / Reviews -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2.5 flex items-center justify-between">
+            <span>Verified Buyer Reviews & Live Chat</span>
+            <span class="text-xs font-normal text-slate-400">Instant support enabled</span>
+          </h4>
+          <form onsubmit="submitReviewComment(event)" class="flex gap-2 mb-3">
+            <input id="reviewInput" type="text" placeholder="Ask about voltage (110V/220V), warranty, or bKash/Paytm/Card delivery..."
+              class="flex-1 bg-[#151b2b] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+              Post
+            </button>
+          </form>
+          <div id="videoCommentsList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN (3 cols on xl, 12 on lg): MAIN NAVIGATION & UNIVERSAL PAYMENT / CART HUB -->
+    <aside class="lg:col-span-12 xl:col-span-3 order-3 flex flex-col gap-4 xl:h-[calc(100vh-118px)] xl:sticky xl:top-[106px] xl:overflow-y-auto pr-0.5">
+
+      <!-- MAIN NAVIGATION MENU -->
+      <nav class="bg-[#10141f] border border-slate-800/80 rounded-2xl p-3">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Main Navigation</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-1 gap-1.5">
+          <button onclick="setNavView('home')" id="nav-home" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>🏠</span> Home Showcase</span>
+            <span class="text-[10px] bg-cyan-500/20 px-1.5 py-0.5 rounded">Live</span>
+          </button>
+
+          <button onclick="setNavView('trending')" id="nav-trending" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#171e30] border border-transparent text-slate-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>🔥</span> Trending Electro</span>
+            <span class="text-[10px] text-amber-400">Hot</span>
+          </button>
+
+          <button onclick="openChannelsModal()" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#171e30] border border-transparent text-slate-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>📡</span> 1,000 Brand Channels</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">1K</span>
+          </button>
+
+          <button onclick="openCatalogModal()" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#171e30] border border-transparent text-slate-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>🛍️</span> 10,000 Products Vault</span>
+            <span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">10K</span>
+          </button>
+
+          <button onclick="setNavView('cozy')" id="nav-cozy" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#171e30] border border-transparent text-slate-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>🕯️</span> Warm & Cozy Living</span>
+            <span class="text-[10px] text-orange-300">Cozy</span>
+          </button>
+
+          <button onclick="openOrdersHistoryModal()" class="nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#171e30] border border-transparent text-slate-300 font-semibold text-xs transition">
+            <span class="flex items-center gap-2.5"><span>📦</span> My Orders & Tracking</span>
+            <span id="navOrdersCount" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- MINI LIVE CART & INSTANT CHECKOUT WIDGET -->
+      <div class="bg-[#10141f] border border-slate-800/80 rounded-2xl p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+            <span>🛒</span> Quick Order Bag
+          </h3>
+          <span id="sideCartCount" class="text-[11px] font-bold text-cyan-300">0 items</span>
+        </div>
+
+        <div id="sideCartItems" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs">
+          <div class="text-slate-400 text-center py-4 bg-[#141926] rounded-xl border border-dashed border-slate-700">
+            Your bag is empty. Click <span class="text-cyan-300 font-semibold">+ Add</span> on any video product!
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-400">Estimated Total:</span>
+          <span id="sideCartTotal" class="text-base font-extrabold text-amber-300">$0.00</span>
+        </div>
+
+        <button onclick="toggleCartDrawer(true)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-amber-500 hover:opacity-95 text-slate-950 font-extrabold text-xs shadow-lg transition">
+          Proceed to Universal Checkout →
+        </button>
+      </div>
+
+      <!-- SUPPORTED GLOBAL & REGIONAL PAYMENT GATEWAYS BADGE CARD -->
+      <div class="bg-[#10141f] border border-slate-800/80 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Universal Gateways</span>
+          <span class="text-[10px] text-emerald-400 font-semibold">256-Bit SSL</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-center">
+          <div class="py-1.5 px-1 rounded-lg bg-[#e2136e]/15 border border-[#e2136e]/40 text-pink-300">bKash</div>
+          <div class="py-1.5 px-1 rounded-lg bg-[#f6921e]/15 border border-[#f6921e]/40 text-orange-300">Nagad</div>
+          <div class="py-1.5 px-1 rounded-lg bg-[#8c3494]/20 border border-[#8c3494]/50 text-purple-300">Rocket</div>
+          <div class="py-1.5 px-1 rounded-lg bg-[#00baf2]/15 border border-[#00baf2]/40 text-sky-300">Paytm</div>
+          <div class="py-1.5 px-1 rounded-lg bg-indigo-500/15 border border-indigo-500/40 text-indigo-300">UPI / GPay</div>
+          <div class="py-1.5 px-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Apple / Venmo</div>
+        </div>
+        <div class="text-[10px] text-slate-400 text-center pt-0.5">
+          + International Visa • Mastercard • Amex • PayPal
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- SLIDE-OVER CART & UNIVERSAL MULTI-CURRENCY CHECKOUT DRAWER -->
+  <div id="checkoutDrawerOverlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-xl bg-[#0e121d] border-l border-slate-800 h-full flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#121726]">
+        <div>
+          <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+            <span>⚡ Universal Electro-Checkout</span>
+            <span id="drawerCurrencyTag" class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">USD ($)</span>
+          </h2>
+          <p class="text-[11px] text-slate-400">Instant mobile banking & international card processing</p>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- Cart Items List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Review Your Electro Items</span>
+            <button onclick="clearCart()" class="text-[11px] text-rose-400 hover:underline">Clear Bag</button>
+          </div>
+          <div id="drawerCartList" class="space-y-2"></div>
+        </div>
+
+        <!-- Shipping Destination -->
+        <div class="bg-[#141a29] border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">2. Express Delivery Details</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="shipName" type="text" placeholder="Full Name" value="Arafat Rahman"
+              class="bg-[#0d111b] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+            <input id="shipPhone" type="text" placeholder="Phone / WhatsApp Number" value="+880 1712-345678"
+              class="bg-[#0d111b] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <input id="shipAddress" type="text" placeholder="Full Street Address, City, Country" value="House 24, Road 7, Dhanmondi, Dhaka / Global Express"
+            class="w-full bg-[#0d111b] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+
+        <!-- Payment Gateway Selector -->
+        <div class="bg-[#141a29] border border-slate-800 rounded-xl p-3.5 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">3. Select Payment Method (Mobile Banking & Cards)</span>
+
+          <!-- Region Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-bold">
+            <button type="button" onclick="selectPaymentRegion('bd')" id="payRegion-bd" class="pay-region-btn py-2 px-2 rounded-lg bg-cyan-500 text-slate-950 transition">🇧🇩 BD Mobile</button>
+            <button type="button" onclick="selectPaymentRegion('in')" id="payRegion-in" class="pay-region-btn py-2 px-2 rounded-lg bg-[#1c2438] text-slate-300 hover:text-white transition">🇮🇳 India Paytm/UPI</button>
+            <button type="button" onclick="selectPaymentRegion('us')" id="payRegion-us" class="pay-region-btn py-2 px-2 rounded-lg bg-[#1c2438] text-slate-300 hover:text-white transition">🇺🇸 US Mobile</button>
+            <button type="button" onclick="selectPaymentRegion('card')" id="payRegion-card" class="pay-region-btn py-2 px-2 rounded-lg bg-[#1c2438] text-slate-300 hover:text-white transition">💳 Global Cards</button>
+          </div>
+
+          <!-- Dynamic Gateway Options & Form -->
+          <div id="paymentGatewayDetails" class="pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-800 bg-[#121726] space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>Shipping & Duty Protection</span>
+          <span class="text-emerald-400 font-semibold">FREE Insured</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-white">Payable Amount</span>
+          <span id="drawerGrandTotal" class="text-xl font-extrabold text-amber-300">$0.00</span>
+        </div>
+        <button onclick="processUniversalOrder()" id="confirmOrderBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-xl transition">
+          Confirm & Pay Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1,000 CHANNELS DIRECTORY MODAL -->
+  <div id="channelsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#0f1420] border border-slate-800 rounded-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-[#141a29]">
+        <div>
+          <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <span>📡 1,000 Verified Electro & Cozy Brand Channels</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">3–10 Videos Each</span>
+          </h2>
+          <p class="text-xs text-slate-400">Click any channel to view its full product video lineup</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="channelModalSearch" oninput="renderChannelsModalGrid()" type="text" placeholder="Filter 1,000 channels..."
+            class="bg-[#0b0e17] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <button onclick="closeChannelsModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+        </div>
+      </div>
+
+      <!-- Split view: Channel Grid on Left, Selected Channel's 3-10 Videos on Right -->
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+        <div id="channelsDirectoryList" class="md:col-span-6 overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-r border-slate-800"></div>
+        <div id="selectedChannelShowcasePane" class="md:col-span-6 overflow-y-auto p-4 bg-[#0b0f19]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10,000 PRODUCTS VAULT MODAL -->
+  <div id="catalogModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#0f1420] border border-slate-800 rounded-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-[#141a29]">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">🛍️ 10,000 Electro-Products & Warm-Life Catalog</h2>
+          <p class="text-xs text-slate-400">Instant search & one-click add across all 10,000 indexed electronics</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="catalogModalSearch" oninput="renderCatalogModalGrid()" type="text" placeholder="Search 10,000 SKUs..."
+            class="bg-[#0b0e17] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <button onclick="closeCatalogModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+        </div>
+      </div>
+      <div id="catalogProductsGrid" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ORDERS & RECEIPT MODAL -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f1420] border border-slate-800 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#141a29]">
+        <h2 class="text-base font-extrabold text-white">📦 Confirmed Orders & Universal Receipts</h2>
+        <button onclick="closeOrdersModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+      <div id="ordersHistoryList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#141c2e] border border-cyan-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+    <span id="toastIcon" class="text-lg">⚡</span>
+    <div id="toastMessage" class="text-xs font-semibold">Notification</div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * VOLTSTREAM PROCEDURAL ENGINE: 1,000 CHANNELS • ~6,500 VIDEOS • 10,000 PRODUCTS
+ * ============================================================================
+ */
+
+// 1. Currencies & Conversion Rates
+const CURRENCIES = {
+  USD: { symbol: '$', rate: 1, label: 'USD ($)' },
+  BDT: { symbol: '৳', rate: 119.5, label: 'BDT (৳)' },
+  INR: { symbol: '₹', rate: 84.2, label: 'INR (₹)' }
+};
+let currentCurrency = 'USD';
+
+function formatPrice(usdAmount) {
+  const c = CURRENCIES[currentCurrency];
+  const val = usdAmount * c.rate;
+  if (currentCurrency === 'USD') return `${c.symbol}${val.toFixed(2)}`;
+  return `${c.symbol}${Math.round(val).toLocaleString()}`;
+}
+
+// 2. Product Categories & Cozy/Electro Archetypes
+const CATEGORIES = [
+  { id: 'ALL', name: 'All Electro & Cozy', icon: '⚡', accent: '#06b6d4' },
+  { id: 'SMARTPHONES', name: 'Smartphones & Foldables', icon: '📱', accent: '#38bdf8' },
+  { id: 'SMART_HOME', name: 'Smart Home & Security', icon: '🏡', accent: '#818cf8' },
+  { id: 'KITCHEN_TECH', name: 'Smart Kitchen & Barista', icon: '☕', accent: '#f59e0b' },
+  { id: 'COZY_WARM', name: 'Warm & Cozy Life', icon: '🕯️', accent: '#fb7185' },
+  { id: 'EASY_LIFE', name: 'Easy-Life Electronics', icon: '🤖', accent: '#34d399' }
+];
+
+const BRAND_PREFIXES = [
+  'Volt', 'Nova', 'Aura', 'Lumina', 'Zenith', 'Kinetix', 'Aether', 'Pulse', 'Solis', 'Cozy',
+  'Hearth', 'Breeze', 'Nexa', 'Velo', 'Omni', 'Hyper', 'Pure', 'Thermo', 'Echo', 'Craft',
+  'Mira', 'Sora', 'Titan', 'Spark', 'Glide', 'Halo', 'Kova', 'Nori', 'Vibe', 'Zest',
+  'Elix', 'Cera', 'Ion', 'Luxe', 'Modu', 'Tera', 'Orbi', 'Crest', 'Dune', 'Fable'
+];
+
+const BRAND_SUFFIXES = [
+  'Labs', 'Home', 'Living', 'Tech', 'Studio', 'Works', 'Appliances', 'Mobile', 'Electronics', 'Gear',
+  'Systems', 'Design', 'Hub', 'Collective', 'Direct', 'Pro', 'Nest', 'Sense', 'Craft', 'Global',
+  'Audio', 'Kitchen', 'Comfort', 'Innovations', 'Dynamics'
+];
+
+const PRODUCT_TEMPLATES = {
+  SMARTPHONES: [
+    { base: 'Foldable OLED Flagship Phone', price: 899, specs: ['120Hz LTPO', '5000mAh', '100W GaN Charge', '5G Dual-SIM'], shape: 'phone' },
+    { base: 'Pro Camera AI Smartphone', price: 649, specs: ['200MP Periscope', 'Titanium Frame', 'Snapdragon Flagship', 'IP68'], shape: 'phone' },
+    { base: 'Ultra-Slim MagSafe Power Bank', price: 49, specs: ['10,000mAh Qi2', '22.5W PD', 'OLED Watt Display', 'Pocket Slim'], shape: 'gadget' },
+    { base: 'GaN 140W Multi-Port Desktop Charger', price: 68, specs: ['4x USB-C PD 3.1', 'Smart Thermal Guard', 'Universal Plug'], shape: 'gadget' },
+    { base: 'ANC Spatial Studio Earbuds', price: 119, specs: ['-48dB Hybrid ANC', 'LDAC Hi-Res', '36H Case Battery'], shape: 'gadget' }
+  ],
+  SMART_HOME: [
+    { base: 'Matter Smart Hub & Touch Wall Panel', price: 159, specs: ['Zigbee + Thread', '7" IPS Touch', 'Voice Control', 'Energy Monitor'], shape: 'hub' },
+    { base: '4K Starlight Pan-Tilt Security Cam', price: 79, specs: ['Color Night Vision', 'AI Human Track', 'Local SD + Cloud'], shape: 'hub' },
+    { base: 'Smart Biometric Deadbolt Lock', price: 189, specs: ['0.2s Fingerprint', 'Wi-Fi App Unlock', 'Auto-Lock', 'USB-C Emergency'], shape: 'hub' },
+    { base: 'RGBIC Circadian Smart Floor Lamp', price: 115, specs: ['16M Warm/Cool Tones', 'Music Sync', 'Alexa & HomeKit'], shape: 'lamp' },
+    { base: 'Smart Automated Curtain Opener', price: 94, specs: ['Solar Charged', 'Whisper Quiet 22dB', 'Sunrise Schedule'], shape: 'hub' }
+  ],
+  KITCHEN_TECH: [
+    { base: 'PID Barista Espresso & Latte Machine', price: 349, specs: ['15-Bar Italian Pump', 'Steam Wand', '93°C PID Precision'], shape: 'kitchen' },
+    { base: 'Dual-Zone Smart Air Fryer Oven', price: 169, specs: ['8.5L Capacity', 'Sync-Finish Tech', 'App Recipe Control'], shape: 'kitchen' },
+    { base: 'Precision Gooseneck Pour-Over Kettle', price: 85, specs: ['1°C Temp Hold', '304 Steel', '60-Min Keep Warm'], shape: 'kitchen' },
+    { base: 'Self-Cleaning Cold-Press Juicer', price: 139, specs: ['Slow 45 RPM', '98% Juice Yield', 'Quiet Brushless Motor'], shape: 'kitchen' },
+    { base: 'Smart Induction Precision Cooktop', price: 125, specs: ['2200W Boost', 'Touch Slider', 'Child Safety Lock'], shape: 'kitchen' }
+  ],
+  COZY_WARM: [
+    { base: 'PTC Ceramic Smart Space Heater', price: 89, specs: ['2-Sec Instant Warmth', 'Eco Thermostat', 'Tip-Over & Overheat Safe'], shape: 'heater' },
+    { base: 'Ultrasonic Flame Mist Aroma Diffuser', price: 44, specs: ['Warm Amber Flame LED', 'Whisper 18dB', 'Auto Waterless Off'], shape: 'lamp' },
+    { base: 'Graphene Heated Sherpa Throw Blanket', price: 78, specs: ['6 Heat Levels', '10-Hr Auto-Off', 'Machine Washable'], shape: 'heater' },
+    { base: 'Smart Mug Warmer & Wireless Charger', price: 42, specs: ['55°C Constant Sip', '15W Qi Pad', 'Gravity Auto-On'], shape: 'kitchen' },
+    { base: 'Sunrise Wake-Up Light & White Noise Clock', price: 64, specs: ['30-Min Dawn Sim', '24 Nature Sounds', 'Warm Bedside Glow'], shape: 'lamp' }
+  ],
+  EASY_LIFE: [
+    { base: 'LiDAR Self-Emptying Robot Vacuum & Mop', price: 399, specs: ['6000Pa Suction', 'Auto Mop Wash', '60-Day Dust Bag'], shape: 'robot' },
+    { base: 'Handheld Garment Steam Iron Pro', price: 54, specs: ['15-Sec Heatup', 'Ceramic Soleplate', 'No-Leak 360°'], shape: 'gadget' },
+    { base: 'Smart Posture & Eye-Care Desk Bar', price: 59, specs: ['Asymmetric Glare-Free', 'Auto Dimming', 'CRI 98+'], shape: 'lamp' },
+    { base: 'Portable Ultrasonic Eyeglass & Jewelry Cleaner', price: 39, specs: ['48kHz Deep Wave', '3-Min Timer', 'Compact Travel'], shape: 'gadget' },
+    { base: 'Cordless Electric Spin Scrubber', price: 48, specs: ['2-Speed Torque', '7 Brush Heads', 'IPX7 Waterproof'], shape: 'gadget' }
+  ]
+};
+
+const VIDEO_HOOKS = [
+  'Hands-On Unboxing & Real-World Test:',
+  'Why Everyone Is Upgrading To The',
+  '24 Hours Living With The New',
+  'Full Setup & Cozy Night Demo:',
+  'Honest Review & Speed Benchmark —',
+  'Transform Your Daily Routine With',
+  '5 Genius Features Inside The',
+  'Studio Showcase & Live Stress Test:'
+];
+
+// Deterministic fast PRNG so 1,000 channels & 10,000 products generate instantaneously
+function mulberry32(seed) {
+  return function() {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const CHANNELS = []; // 1,000 channels
+const PRODUCTS = []; // 10,000 products
+const VIDEOS = [];   // ~6,500 videos (3 to 10 per channel)
+
+function initProceduralUniverse() {
+  const rand = mulberry32(20261212);
+  const catKeys = ['SMARTPHONES', 'SMART_HOME', 'KITCHEN_TECH', 'COZY_WARM', 'EASY_LIFE'];
+
+  // Step 1: Generate 1,000 distinct brand/creator channels
+  for (let c = 0; c < 1000; c++) {
+    const p1 = BRAND_PREFIXES[c % BRAND_PREFIXES.length];
+    const p2 = BRAND_SUFFIXES[Math.floor(c / BRAND_PREFIXES.length) % BRAND_SUFFIXES.length];
+    const tierTag = c >= 500 ? ` ${Math.floor(c / 50) + 1}` : '';
+    const name = `${p1}${p2}${tierTag}`;
+    const primaryCat = catKeys[c % catKeys.length];
+    const subsK = Math.floor(15 + rand() * 4850);
+    const subsLabel = subsK >= 1000 ? `${(subsK / 1000).toFixed(1)}M` : `${subsK}K`;
+    const hue = Math.floor(rand() * 360);
+
+    CHANNELS.push({
+      id: `ch-${c + 1}`,
+      index: c + 1,
+      name,
+      initials: (p1[0] + p2[0]).toUpperCase(),
+      primaryCategory: primaryCat,
+      subscribers: subsLabel,
+      hue,
+      videoIds: []
+    });
+  }
+
+  // Step 2: Generate 10,000 unique electronic & warm-living products
+  const editions = ['Pro', 'Max', 'Air', 'Lite', 'Ultra', 'SE', 'Plus', 'Eco', 'Studio', 'Neo'];
+  for (let p = 0; p < 10000; p++) {
+    const catKey = catKeys[p % catKeys.length];
+    const templates = PRODUCT_TEMPLATES[catKey];
+    const tpl = templates[Math.floor(rand() * templates.length)];
+    const brand = CHANNELS[p % 1000];
+    const edition = editions[p % editions.length];
+    const modelNum = 100 + (p % 899);
+    const title = `${brand.name} ${tpl.base} ${edition} ${modelNum}`;
+    const priceJitter = 0.85 + rand() * 0.45;
+    const price = Math.max(19, Math.round(tpl.price * priceJitter));
+    const rating = (4.5 + rand() * 0.5).toFixed(1);
+
+    PRODUCTS.push({
+      id: `prod-${p + 1}`,
+      sku: `VT-${String(p + 1).padStart(5, '0')}`,
+      title,
+      category: catKey,
+      brandId: brand.id,
+      brandName: brand.name,
+      price,
+      oldPrice: Math.round(price * 1.22),
+      rating,
+      specs: tpl.specs,
+      shape: tpl.shape,
+      hue: brand.hue,
+      stock: 12 + Math.floor(rand() * 180)
+    });
+  }
+
+  // Step 3: Generate 3 to 10 product showcase videos for EVERY ONE of the 1,000 channels
+  let prodCursor = 0;
+  for (let c = 0; c < 1000; c++) {
+    const channel = CHANNELS[c];
+    const videoCount = 3 + Math.floor(rand() * 8); // Strictly 3 to 10 videos per channel
+
+    for (let v = 0; v < videoCount; v++) {
+      const mainProd = PRODUCTS[prodCursor % PRODUCTS.length];
+      prodCursor++;
+      const bundleProd = PRODUCTS[(prodCursor + 73) % PRODUCTS.length];
+      const hook = VIDEO_HOOKS[(c + v) % VIDEO_HOOKS.length];
+      const viewsNum = Math.floor(4200 + rand() * 980000);
+      const likesNum = Math.floor(viewsNum * (0.04 + rand() * 0.05));
+      const mins = 1 + Math.floor(rand() * 8);
+      const secs = String(Math.floor(rand() * 60)).padStart(2, '0');
+      const daysAgo = 1 + Math.floor(rand() * 28);
+
+      const videoObj = {
+        id: `vid-${VIDEOS.length + 1}`,
+        channelId: channel.id,
+        channelName: channel.name,
+        channelInitials: channel.initials,
+        channelSubs: channel.subscribers,
+        channelHue: channel.hue,
+        category: mainProd.category,
+        title: `${hook} ${mainProd.title}`,
+        views: viewsNum,
+        viewsFormatted: viewsNum >= 1000 ? `${(viewsNum / 1000).toFixed(1)}K` : `${viewsNum}`,
+        likes: likesNum,
+        duration: `0${mins}:${secs}`,
+        daysAgo: `${daysAgo}d ago`,
+        mainProduct: mainProd,
+        bundleProduct: bundleProd,
+        description: `Experience the ${mainProd.title} by ${channel.name}. Engineered for effortless modern living and warm home comfort. Featuring ${mainProd.specs.join(', ')}. Order directly from this video showcase with instant bKash, Nagad, Rocket, Paytm, UPI, Apple Pay, or international Visa/Mastercard checkout.`
+      };
+
+      VIDEOS.push(videoObj);
+      channel.videoIds.push(videoObj.id);
+    }
+  }
+}
+
+initProceduralUniverse();
+
+/**
+ * ============================================================================
+ * APPLICATION STATE & FILTERING
+ * ============================================================================
+ */
+let activeCategory = 'ALL';
+let searchQuery = '';
+let currentPage = 1;
+const PAGE_SIZE = 24;
+let filteredVideos = [...VIDEOS];
+let activeVideo = VIDEOS[0];
+let subscribedChannels = new Set(['ch-1']);
+let likedVideos = new Set();
+let cart = [];
+let confirmedOrders = [];
+let selectedPaymentRegion = 'bd';
+let selectedGatewayMethod = 'bKash';
+
+// Comments per video
+const videoCommentsStore = {
+  'vid-1': [
+    { user: 'Tanvir Ahmed (Dhaka)', text: 'Ordered via bKash yesterday! Received in 18 hours, super warm & quiet.', time: '2h ago' },
+    { user: 'Priya Sharma (Bengaluru)', text: 'Paid with Paytm UPI, 220V plug works flawlessly out of the box!', time: '5h ago' },
+    { user: 'Liam Carter (Austin, TX)', text: 'Apple Pay checkout took 3 seconds. Build quality rivals $400 gear.', time: '1d ago' }
+  ]
+};
+
+/**
+ * ============================================================================
+ * INTERACTIVE HTML5 CANVAS VIDEO SHOWCASE ANIMATOR
+ * ============================================================================
+ */
+const canvas = document.getElementById('productVideoCanvas');
+const ctx = canvas.getContext('2d');
+let isPlaying = true;
+let isMuted = false;
+let videoProgress = 12; // 0 to 100
+let animFrameId = null;
+let lastTimestamp = 0;
+
+function resizeVideoCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeVideoCanvas);
+
+function drawProductShowcaseFrame(timeMs) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return;
+
+  const t = timeMs * 0.001;
+  const prod = activeVideo.mainProduct;
+  const hue = prod.hue || 195;
+  const isCozy = prod.category === 'COZY_WARM' || prod.category === 'KITCHEN_TECH';
+
+  // 1. Studio Backdrop Gradient
+  const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.75);
+  if (isCozy) {
+    bgGrad.addColorStop(0, '#2c1810');
+    bgGrad.addColorStop(0.55, '#14111d');
+    bgGrad.addColorStop(1, '#07090f');
+  } else {
+    bgGrad.addColorStop(0, `hsla(${hue}, 65%, 18%, 1)`);
+    bgGrad.addColorStop(0.55, '#0d1322');
+    bgGrad.addColorStop(1, '#06080e');
+  }
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // 2. Subtle Animated Studio Floor Grid
+  ctx.strokeStyle = isCozy ? 'rgba(245, 158, 11, 0.12)' : 'rgba(6, 182, 212, 0.12)';
+  ctx.lineWidth = 1;
+  const gridOffset = (t * 28) % 40;
+  for (let x = -40 + gridOffset; x < w + 40; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, h * 0.68);
+    ctx.lineTo(w * 0.5 + (x - w * 0.5) * 2.2, h);
+    ctx.stroke();
+  }
+  for (let y = h * 0.68; y < h; y += 18) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  // 3. Ambient Floating Energy Particles
+  for (let i = 0; i < 18; i++) {
+    const px = ((i * 97 + t * (15 + (i % 5) * 6)) % w);
+    const py = h * 0.2 + Math.sin(t * 1.5 + i) * (h * 0.25) + (i * 13) % (h * 0.4);
+    ctx.fillStyle = isCozy ? 'rgba(251, 191, 36, 0.35)' : 'rgba(34, 211, 238, 0.35)';
+    ctx.beginPath();
+    ctx.arc(px, py, 1.8 + (i % 3), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 4. Center Hero 3D-Styled Electro Product Illustration
+  const cx = w * 0.5;
+  const cy = h * 0.46 + Math.sin(t * 2.2) * 7;
+
+  // Pedestal Glow Ring
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, h * 0.72, 115 + Math.sin(t * 3) * 6, 20, 0, 0, Math.PI * 2);
+  ctx.fillStyle = isCozy ? 'rgba(245, 158, 11, 0.22)' : 'rgba(6, 182, 212, 0.22)';
+  ctx.fill();
+  ctx.strokeStyle = isCozy ? 'rgba(251, 191, 36, 0.65)' : 'rgba(34, 211, 238, 0.65)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw distinct vector product silhouette based on product shape
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  if (prod.shape === 'phone') {
+    // Sleek Smartphone / Foldable Showcase
+    ctx.fillStyle = '#1e293b';
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, -46, -82, 92, 164, 16, true, true);
+    // Screen glow
+    const scrGrad = ctx.createLinearGradient(-40, -76, 40, 76);
+    scrGrad.addColorStop(0, `hsla(${hue}, 85%, 55%, 0.9)`);
+    scrGrad.addColorStop(1, '#0f172a');
+    ctx.fillStyle = scrGrad;
+    roundRect(ctx, -40, -75, 80, 150, 12, true, false);
+    // Camera island
+    ctx.fillStyle = '#090d16';
+    roundRect(ctx, -16, -68, 32, 8, 4, true, false);
+  } else if (prod.shape === 'heater' || prod.shape === 'lamp') {
+    // Cozy Warm Heater / Ambient Flame Lamp
+    const warmGlow = ctx.createRadialGradient(0, 0, 10, 0, 0, 110);
+    warmGlow.addColorStop(0, 'rgba(251, 146, 60, 0.55)');
+    warmGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+    ctx.fillStyle = warmGlow;
+    ctx.beginPath();
+    ctx.arc(0, 0, 110, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#1e2433';
+    ctx.strokeStyle = '#fb923c';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, -48, -70, 96, 140, 24, true, true);
+
+    // Glowing ceramic core
+    const coreGrad = ctx.createLinearGradient(0, -45, 0, 45);
+    coreGrad.addColorStop(0, '#fde047');
+    coreGrad.addColorStop(0.5, '#f97316');
+    coreGrad.addColorStop(1, '#dc2626');
+    ctx.fillStyle = coreGrad;
+    roundRect(ctx, -28, -45, 56, 90, 14, true, false);
+  } else if (prod.shape === 'kitchen') {
+    // Smart Barista Espresso / Air Fryer Appliance
+    ctx.fillStyle = '#1e2536';
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, -56, -72, 112, 144, 16, true, true);
+    // Digital Pressure / Temp Dial
+    ctx.fillStyle = '#090d16';
+    ctx.beginPath();
+    ctx.arc(0, -34, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 10px Inter';
+    ctx.textAlign = 'center';
+    ctx.fillText('93°C', 0, -31);
+    // Espresso cup
+    ctx.fillStyle = '#f8fafc';
+    roundRect(ctx, -18, 22, 36, 32, 6, true, false);
+  } else if (prod.shape === 'robot') {
+    // LiDAR Smart Robot Vacuum
+    ctx.fillStyle = '#1e293b';
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 78, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // LiDAR Turret
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(0, -6, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#06b6d4';
+    ctx.stroke();
+  } else {
+    // Smart Home Hub / GaN Gadget
+    ctx.fillStyle = '#172033';
+    ctx.strokeStyle = '#06b6d4';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, -68, -52, 136, 104, 16, true, true);
+    ctx.fillStyle = '#0b1120';
+    roundRect(ctx, -58, -42, 116, 84, 10, true, false);
+    // Waveform bars
+    for (let b = -4; b <= 4; b++) {
+      const bh = 14 + Math.abs(Math.sin(t * 4 + b)) * 28;
+      ctx.fillStyle = b % 2 === 0 ? '#06b6d4' : '#f59e0b';
+      roundRect(ctx, b * 11 - 3, -bh / 2, 6, bh, 3, true, false);
+    }
+  }
+  ctx.restore();
+
+  // 5. Floating Animated Spec Callout Cards on Left & Right of Product
+  if (w > 460) {
+    prod.specs.slice(0, 4).forEach((spec, idx) => {
+      const isLeft = idx % 2 === 0;
+      const boxX = isLeft ? Math.max(18, cx - 265) : Math.min(w - 168, cx + 115);
+      const boxY = h * 0.25 + Math.floor(idx / 2) * 76 + Math.sin(t * 2 + idx) * 4;
+
+      // Connector line to product
+      ctx.strokeStyle = isCozy ? 'rgba(245, 158, 11, 0.45)' : 'rgba(6, 182, 212, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(isLeft ? boxX + 148 : boxX, boxY + 18);
+      ctx.lineTo(cx + (isLeft ? -45 : 45), cy);
+      ctx.stroke();
+
+      // Pill card
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = isCozy ? 'rgba(245, 158, 11, 0.5)' : 'rgba(6, 182, 212, 0.5)';
+      roundRect(ctx, boxX, boxY, 148, 34, 9, true, true);
+
+      ctx.fillStyle = isCozy ? '#fcd34d' : '#67e8f9';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`✦ ${spec}`, boxX + 10, boxY + 21);
+    });
+  }
+
+  // 6. Bottom-Center Product Title Banner inside Video
+  ctx.fillStyle = 'rgba(9, 11, 16, 0.78)';
+  const bannerW = Math.min(w - 40, 440);
+  roundRect(ctx, cx - bannerW / 2, h - 86, bannerW, 30, 8, true, false);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 12px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`${prod.title}  •  ${formatPrice(prod.price)}`, cx, h - 67);
+}
+
+function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+  if (fill) ctx.fill();
+  if (stroke) ctx.stroke();
+}
+
+function animationLoop(timestamp) {
+  if (!lastTimestamp) lastTimestamp = timestamp;
+  const delta = (timestamp - lastTimestamp) / 1000;
+  lastTimestamp = timestamp;
+
+  if (isPlaying) {
+    videoProgress += delta * 2.4;
+    if (videoProgress >= 100) videoProgress = 0;
+    document.getElementById('videoProgressSlider').value = Math.floor(videoProgress);
+    const totalSecs = 165;
+    const curSecs = Math.floor((videoProgress / 100) * totalSecs);
+    const mm = String(Math.floor(curSecs / 60)).padStart(2, '0');
+    const ss = String(curSecs % 60).padStart(2, '0');
+    document.getElementById('videoTimeDisplay').textContent = `${mm}:${ss} / ${activeVideo.duration}`;
+  }
+
+  drawProductShowcaseFrame(timestamp);
+  animFrameId = requestAnimationFrame(animationLoop);
+}
+
+function togglePlayPause() {
+  isPlaying = !isPlaying;
+  document.getElementById('playPauseIcon').textContent = isPlaying ? '⏸' : '▶';
+  document.getElementById('centerPlayOverlay').classList.toggle('hidden', isPlaying);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+}
+
+function scrubVideo(val) {
+  videoProgress = Number(val);
+}
+
+/**
+ * ============================================================================
+ * UI RENDERING: CATEGORIES, LEFT FEED, CENTER PLAYER, SHOPPABLE HOT-BAR
+ * ============================================================================
+ */
+function renderCategoryPills() {
+  const container = document.getElementById('categoryPillsContainer');
+  container.innerHTML = CATEGORIES.map(cat => {
+    const isActive = activeCategory === cat.id;
+    return `
+      <button onclick="selectCategory('${cat.id}')"
+        class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 flex items-center gap-1.5 transition ${
+          isActive
+            ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25'
+            : 'bg-[#151b2b] hover:bg-[#1e263b] text-slate-300 border border-slate-800'
+        }">
+        <span>${cat.icon}</span>
+        <span>${cat.name}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectCategory(catId) {
+  activeCategory = catId;
+  currentPage = 1;
+  renderCategoryPills();
+  applyFiltersAndRender();
+}
+
+function setNavView(view) {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.remove('bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-300');
+    el.classList.add('border-transparent', 'text-slate-300');
+  });
+  const activeEl = document.getElementById(`nav-${view}`);
+  if (activeEl) {
+    activeEl.classList.add('bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-300');
+    activeEl.classList.remove('border-transparent', 'text-slate-300');
+  }
+
+  if (view === 'home') {
+    selectCategory('ALL');
+  } else if (view === 'trending') {
+    document.getElementById('sortFeedSelect').value = 'views';
+    selectCategory('ALL');
+  } else if (view === 'cozy') {
+    selectCategory('COZY_WARM');
+  }
+}
+
+function applyFiltersAndRender() {
+  const q = searchQuery.trim().toLowerCase();
+  const sortMode = document.getElementById('sortFeedSelect').value;
+
+  filteredVideos = VIDEOS.filter(v => {
+    const matchesCat = activeCategory === 'ALL' || v.category === activeCategory;
+    if (!matchesCat) return false;
+    if (!q) return true;
+    return (
+      v.title.toLowerCase().includes(q) ||
+      v.channelName.toLowerCase().includes(q) ||
+      v.mainProduct.title.toLowerCase().includes(q) ||
+      v.mainProduct.sku.toLowerCase().includes(q)
+    );
+  });
+
+  if (sortMode === 'priceLow') {
+    filteredVideos.sort((a, b) => a.mainProduct.price - b.mainProduct.price);
+  } else if (sortMode === 'priceHigh') {
+    filteredVideos.sort((a, b) => b.mainProduct.price - a.mainProduct.price);
+  } else if (sortMode === 'views') {
+    filteredVideos.sort((a, b) => b.views - a.views);
+  }
+
+  document.getElementById('searchCounterBadge').textContent = `${filteredVideos.length.toLocaleString()} Videos`;
+  renderSuggestedVideosFeed();
+}
+
+function renderSuggestedVideosFeed() {
+  const container = document.getElementById('suggestedVideosList');
+  const totalPages = Math.max(1, Math.ceil(filteredVideos.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const slice = filteredVideos.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('feedSubtitle').textContent = `${filteredVideos.length.toLocaleString()} showcases across 1,000 channels`;
+  document.getElementById('paginationInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+  document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+  document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+
+  if (slice.length === 0) {
+    container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No showcase videos matched "${searchQuery}". Try searching "Heater", "Phone", "Espresso", or "Nova".</div>`;
+    return;
+  }
+
+  container.innerHTML = slice.map(v => {
+    const isSelected = v.id === activeVideo.id;
+    const catMeta = CATEGORIES.find(c => c.id === v.category) || CATEGORIES[0];
+    return `
+      <div onclick="selectVideoById('${v.id}')"
+        class="group flex gap-2.5 p-2 rounded-xl cursor-pointer border transition ${
+          isSelected
+            ? 'bg-cyan-500/15 border-cyan-500/50 shadow-md'
+            : 'bg-[#141926] hover:bg-[#1a2133] border-slate-800/80'
+        }">
+        <!-- Thumbnail Preview -->
+        <div class="relative w-32 h-20 rounded-lg shrink-0 overflow-hidden flex flex-col justify-between p-1.5 border border-white/10"
+          style="background: radial-gradient(circle at 30% 30%, hsla(${v.channelHue}, 70%, 28%, 1), #090d16);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs">${catMeta.icon}</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-black/70 text-amber-300">${formatPrice(v.mainProduct.price)}</span>
+          </div>
+          <div class="text-[9px] font-bold text-white/90 truncate">${v.mainProduct.specs[0]}</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] text-cyan-300 font-semibold">▶ Shop</span>
+            <span class="text-[9px] bg-black/80 text-slate-200 px-1 rounded font-mono">${v.duration}</span>
+          </div>
+        </div>
+
+        <!-- Video Meta -->
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <h3 class="text-xs font-bold text-slate-100 group-hover:text-cyan-300 line-clamp-2 leading-snug">
+            ${v.title}
+          </h3>
+          <div>
+            <p class="text-[11px] text-slate-400 truncate">${v.channelName} ✔</p>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 mt-0.5">
+              <span>${v.viewsFormatted} views • ${v.daysAgo}</span>
+              <button onclick="event.stopPropagation(); addToCart('${v.mainProduct.id}')"
+                class="px-1.5 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-bold transition">
+                + Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function changeFeedPage(delta) {
+  currentPage += delta;
+  renderSuggestedVideosFeed();
+  document.getElementById('suggestedVideosList').scrollTop = 0;
+}
+
+function selectVideoById(videoId) {
+  const found = VIDEOS.find(v => v.id === videoId);
+  if (!found) return;
+  activeVideo = found;
+  videoProgress = 0;
+  isPlaying = true;
+  document.getElementById('playPauseIcon').textContent = '⏸';
+  document.getElementById('centerPlayOverlay').classList.add('hidden');
+  renderActiveVideoStage();
+  renderSuggestedVideosFeed();
+}
+
+function playNextVideo() {
+  const idx = filteredVideos.findIndex(v => v.id === activeVideo.id);
+  const next = filteredVideos[(idx + 1) % filteredVideos.length];
+  if (next) selectVideoById(next.id);
+}
+
+function renderActiveVideoStage() {
+  const v = activeVideo;
+  const p = v.mainProduct;
+  const b = v.bundleProduct;
+  const catMeta = CATEGORIES.find(c => c.id === v.category) || CATEGORIES[0];
+
+  document.getElementById('playerCategoryBadge').textContent = `${catMeta.icon} ${catMeta.name}`;
+  document.getElementById('playerFloatingPrice').textContent = formatPrice(p.price);
+  document.getElementById('activeVideoTitle').textContent = v.title;
+  document.getElementById('activeVideoSku').textContent = `SKU ${p.sku}`;
+
+  const av = document.getElementById('activeChannelAvatar');
+  av.textContent = v.channelInitials;
+  av.style.background = `linear-gradient(135deg, hsl(${v.channelHue}, 80%, 55%), #f59e0b)`;
+
+  const chObj = CHANNELS.find(c => c.id === v.channelId);
+  document.getElementById('activeChannelName').textContent = v.channelName;
+  document.getElementById('activeChannelMeta').textContent = `${v.channelSubs} subscribers • ${chObj ? chObj.videoIds.length : 5} showcase videos`;
+
+  const isSub = subscribedChannels.has(v.channelId);
+  const subBtn = document.getElementById('subscribeBtn');
+  subBtn.textContent = isSub ? 'Subscribed ✔' : 'Subscribe';
+  subBtn.className = isSub
+    ? 'ml-2 px-4 py-1.5 rounded-full bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold text-xs transition'
+    : 'ml-2 px-4 py-1.5 rounded-full bg-white text-slate-950 hover:bg-cyan-300 font-bold text-xs transition';
+
+  const isLiked = likedVideos.has(v.id);
+  document.getElementById('activeVideoLikes').textContent = (v.likes + (isLiked ? 1 : 0)).toLocaleString();
+  document.getElementById('activeVideoViews').textContent = `${v.views.toLocaleString()} views`;
+  document.getElementById('activeVideoDate').textContent = `Premiered ${v.daysAgo}`;
+  document.getElementById('activeVideoDescription').textContent = v.description;
+
+  document.getElementById('activeProductSpecsTags').innerHTML = p.specs.map(s =>
+    `<span class="px-2.5 py-1 rounded-lg bg-[#1d2538] text-cyan-300 text-[11px] font-semibold border border-cyan-500/20">✓ ${s}</span>`
+  ).join('');
+
+  // Render Shop Items in This Video (Main Hero Product + Companion Bundle)
+  const cards = [
+    { item: p, badge: 'FEATURED IN VIDEO', highlight: true },
+    { item: b, badge: 'COZY COMPANION DEAL', highlight: false }
+  ];
+
+  document.getElementById('videoFeaturedProductsGrid').innerHTML = cards.map(({ item, badge, highlight }) => `
+    <div class="p-3 rounded-xl border ${highlight ? 'bg-[#172036] border-cyan-500/40' : 'bg-[#141a2b] border-slate-800'} flex flex-col justify-between gap-2.5">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${highlight ? 'bg-cyan-500/20 text-cyan-300' : 'bg-amber-500/20 text-amber-300'}">${badge}</span>
+          <span class="text-[11px] text-emerald-400 font-semibold">In Stock (${item.stock})</span>
+        </div>
+        <h4 class="text-xs sm:text-sm font-bold text-white line-clamp-1">${item.title}</h4>
+        <p class="text-[11px] text-slate-400 mt-0.5">${item.specs.slice(0, 2).join(' • ')} • ★ ${item.rating}</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+        <div>
+          <span class="text-base font-extrabold text-amber-300">${formatPrice(item.price)}</span>
+          <span class="text-[11px] text-slate-500 line-through ml-1">${formatPrice(item.oldPrice)}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="addToCart('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs transition">
+            + Add
+          </button>
+          <button onclick="buyNowSingle('${item.id}')" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs transition">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderVideoComments();
+}
+
+function renderVideoComments() {
+  const list = videoCommentsStore[activeVideo.id] || [
+    { user: 'Sadia Islam (Chattogram)', text: `Just ordered the ${activeVideo.mainProduct.title} with Nagad! Excited for the cozy upgrade.`, time: '1h ago' },
+    { user: 'Rohan Verma (Mumbai)', text: 'Clean showcase! Does it include universal 110V-240V adapter? Edit: Yes, confirmed in specs!', time: '4h ago' }
+  ];
+  document.getElementById('videoCommentsList').innerHTML = list.map(c => `
+    <div class="bg-[#151b2b] border border-slate-800/80 rounded-xl p-2.5 text-xs">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-bold text-cyan-300">${c.user}</span>
+        <span class="text-[10px] text-slate-500">${c.time}</span>
+      </div>
+      <p class="text-slate-300">${c.text}</p>
+    </div>
+  `).join('');
+}
+
+function submitReviewComment(e) {
+  e.preventDefault();
+  const inp = document.getElementById('reviewInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  if (!videoCommentsStore[activeVideo.id]) {
+    videoCommentsStore[activeVideo.id] = [];
+  }
+  videoCommentsStore[activeVideo.id].unshift({
+    user: 'You (Verified Shopper)',
+    text: txt,
+    time: 'Just now'
+  });
+  inp.value = '';
+  renderVideoComments();
+  showToast('Comment posted to live showcase!', '💬');
+}
+
+function toggleSubscribe() {
+  if (subscribedChannels.has(activeVideo.channelId)) {
+    subscribedChannels.delete(activeVideo.channelId);
+    showToast(`Unsubscribed from ${activeVideo.channelName}`, '📺');
+  } else {
+    subscribedChannels.add(activeVideo.channelId);
+    showToast(`Subscribed to ${activeVideo.channelName}!`, '🔔');
+  }
+  renderActiveVideoStage();
+}
+
+function toggleLikeVideo() {
+  if (likedVideos.has(activeVideo.id)) {
+    likedVideos.delete(activeVideo.id);
+  } else {
+    likedVideos.add(activeVideo.id);
+    showToast('Added to your Liked Electro Showcases!', '👍');
+  }
+  renderActiveVideoStage();
+}
+
+function copyShareLink() {
+  const dummy = document.createElement('input');
+  dummy.value = `https://voltstream.shop/watch/${activeVideo.id}?sku=${activeVideo.mainProduct.sku}`;
+  document.body.appendChild(dummy);
+  dummy.select();
+  document.execCommand('copy');
+  document.body.removeChild(dummy);
+  showToast('Product Showcase link copied to clipboard!', '🔗');
+}
+
+/**
+ * ============================================================================
+ * E-COMMERCE CART & UNIVERSAL PAYMENT GATEWAYS (BD, INDIA, US, GLOBAL CARDS)
+ * ============================================================================
+ */
+function setCurrency(curr) {
+  currentCurrency = curr;
+  document.querySelectorAll('.curr-btn').forEach(btn => {
+    btn.classList.remove('bg-cyan-500', 'text-slate-950');
+    btn.classList.add('text-slate-300');
+  });
+  const activeBtn = document.getElementById(`curr-${curr}`);
+  activeBtn.classList.add('bg-cyan-500', 'text-slate-950');
+  activeBtn.classList.remove('text-slate-300');
+
+  document.getElementById('drawerCurrencyTag').textContent = CURRENCIES[curr].label;
+  renderActiveVideoStage();
+  renderSuggestedVideosFeed();
+  renderCartUI();
+}
+
+function addToCart(productId) {
+  const prod = PRODUCTS.find(p => p.id === productId);
+  if (!prod) return;
+  const existing = cart.find(item => item.product.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ product: prod, qty: 1 });
+  }
+  renderCartUI();
+  showToast(`Added ${prod.title} to your bag`, '🛒');
+}
+
+function buyNowSingle(productId) {
+  addToCart(productId);
+  toggleCartDrawer(true);
+}
+
+function quickBuyMainProduct() {
+  buyNowSingle(activeVideo.mainProduct.id);
+}
+
+function updateCartQty(productId, delta) {
+  const idx = cart.findIndex(item => item.product.id === productId);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) {
+    cart.splice(idx, 1);
+  }
+  renderCartUI();
+}
+
+function clearCart() {
+  cart = [];
+  renderCartUI();
+}
+
+function getCartTotals() {
+  const count = cart.reduce((acc, item) => acc + item.qty, 0);
+  const usdTotal = cart.reduce((acc, item) => acc + item.product.price * item.qty, 0);
+  return { count, usdTotal };
+}
+
+function renderCartUI() {
+  const { count, usdTotal } = getCartTotals();
+  document.getElementById('headerCartBadge').textContent = count;
+  document.getElementById('sideCartCount').textContent = `${count} item${count === 1 ? '' : 's'}`;
+  document.getElementById('sideCartTotal').textContent = formatPrice(usdTotal);
+  document.getElementById('drawerGrandTotal').textContent = formatPrice(usdTotal);
+
+  const sideList = document.getElementById('sideCartItems');
+  const drawerList = document.getElementById('drawerCartList');
+
+  if (cart.length === 0) {
+    sideList.innerHTML = `<div class="text-slate-400 text-center py-4 bg-[#141926] rounded-xl border border-dashed border-slate-700">Your bag is empty. Click <span class="text-cyan-300 font-semibold">+ Add</span> on any video!</div>`;
+    drawerList.innerHTML = `<div class="text-slate-400 text-center py-6 bg-[#141a29] rounded-xl border border-dashed border-slate-700 text-xs">No products in bag yet.</div>`;
+    return;
+  }
+
+  sideList.innerHTML = cart.map(item => `
+    <div class="flex items-center justify-between gap-2 bg-[#141926] p-2 rounded-xl border border-slate-800">
+      <div class="min-w-0">
+        <p class="font-semibold text-slate-100 truncate">${item.product.title}</p>
+        <p class="text-[10px] text-amber-300 font-bold">${formatPrice(item.product.price)} × ${item.qty}</p>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="updateCartQty('${item.product.id}', -1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
+        <span class="px-1 font-bold">${item.qty}</span>
+        <button onclick="updateCartQty('${item.product.id}', 1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold">+</button>
+      </div>
+    </div>
+  `).join('');
+
+  drawerList.innerHTML = cart.map(item => `
+    <div class="flex items-center justify-between gap-3 bg-[#141a29] p-3 rounded-xl border border-slate-800">
+      <div class="min-w-0 flex-1">
+        <span class="text-[10px] font-mono text-cyan-400">${item.product.sku}</span>
+        <h4 class="text-xs font-bold text-white truncate">${item.product.title}</h4>
+        <p class="text-xs font-extrabold text-amber-300 mt-0.5">${formatPrice(item.product.price * item.qty)}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="updateCartQty('${item.product.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
+        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+        <button onclick="updateCartQty('${item.product.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCartDrawer(open) {
+  const overlay = document.getElementById('checkoutDrawerOverlay');
+  if (open) {
+    overlay.classList.remove('hidden');
+    selectPaymentRegion(selectedPaymentRegion);
+  } else {
+    overlay.classList.add('hidden');
+  }
+}
+
+function selectPaymentRegion(region) {
+  selectedPaymentRegion = region;
+  document.querySelectorAll('.pay-region-btn').forEach(btn => {
+    btn.classList.remove('bg-cyan-500', 'text-slate-950');
+    btn.classList.add('bg-[#1c2438]', 'text-slate-300');
+  });
+  const active = document.getElementById(`payRegion-${region}`);
+  active.classList.add('bg-cyan-500', 'text-slate-950');
+  active.classList.remove('bg-[#1c2438]', 'text-slate-300');
+
+  const container = document.getElementById('paymentGatewayDetails');
+
+  if (region === 'bd') {
+    selectedGatewayMethod = 'bKash';
+    container.innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="pickGateway('bKash', this)" class="gw-pill py-2.5 px-2 rounded-xl border-2 border-[#e2136e] bg-[#e2136e]/20 text-pink-200 font-extrabold text-xs">bKash</button>
+          <button type="button" onclick="pickGateway('Nagad', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-orange-300 font-extrabold text-xs">Nagad</button>
+          <button type="button" onclick="pickGateway('Rocket', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-purple-300 font-extrabold text-xs">Rocket</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="gwAccountInput" type="text" placeholder="Wallet Number (01XXXXXXXXX)" value="01712-987654"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <input id="gwPinInput" type="password" placeholder="5-Digit PIN / OTP" value="12345"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+        <p class="text-[11px] text-slate-400">Instant BDT auto-conversion supported for bKash, Nagad & DBBL Rocket.</p>
+      </div>
+    `;
+  } else if (region === 'in') {
+    selectedGatewayMethod = 'Paytm Wallet / UPI';
+    container.innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="pickGateway('Paytm Wallet / UPI', this)" class="gw-pill py-2.5 px-2 rounded-xl border-2 border-[#00baf2] bg-[#00baf2]/20 text-sky-200 font-extrabold text-xs">Paytm</button>
+          <button type="button" onclick="pickGateway('PhonePe UPI', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-purple-300 font-extrabold text-xs">PhonePe</button>
+          <button type="button" onclick="pickGateway('Google Pay India', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-emerald-300 font-extrabold text-xs">GPay UPI</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="gwAccountInput" type="text" placeholder="UPI ID (e.g. name@paytm)" value="arafat.tech@paytm"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <input id="gwPinInput" type="password" placeholder="UPI PIN / OTP" value="4488"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+        <p class="text-[11px] text-slate-400">Zero-fee instant INR (₹) UPI collect request sent to your Paytm or UPI app.</p>
+      </div>
+    `;
+  } else if (region === 'us') {
+    selectedGatewayMethod = 'Apple Pay';
+    container.innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="pickGateway('Apple Pay', this)" class="gw-pill py-2.5 px-2 rounded-xl border-2 border-white bg-white/15 text-white font-extrabold text-xs"> Apple Pay</button>
+          <button type="button" onclick="pickGateway('Venmo Mobile', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-sky-300 font-extrabold text-xs">Venmo</button>
+          <button type="button" onclick="pickGateway('Cash App / PayPal', this)" class="gw-pill py-2.5 px-2 rounded-xl border border-slate-700 bg-[#0e1320] text-emerald-300 font-extrabold text-xs">Cash App / PayPal</button>
+        </div>
+        <input id="gwAccountInput" type="text" placeholder="US Mobile / Apple ID / $Cashtag" value="+1 (415) 890-4321 • @voltbuyer"
+          class="w-full bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+        <p class="text-[11px] text-slate-400">One-tap biometric authentication via American mobile banking & PayPal.</p>
+      </div>
+    `;
+  } else {
+    selectedGatewayMethod = 'Visa / Mastercard International';
+    container.innerHTML = `
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2 text-[11px] font-bold text-slate-300">
+          <span class="px-2 py-1 rounded bg-blue-600/25 border border-blue-500/40 text-blue-300">VISA</span>
+          <span class="px-2 py-1 rounded bg-amber-600/25 border border-amber-500/40 text-amber-300">Mastercard</span>
+          <span class="px-2 py-1 rounded bg-cyan-600/25 border border-cyan-500/40 text-cyan-300">AMEX</span>
+          <span class="px-2 py-1 rounded bg-emerald-600/25 border border-emerald-500/40 text-emerald-300">UnionPay</span>
+        </div>
+        <input id="gwAccountInput" type="text" placeholder="Card Number (4532 •••• •••• 8890)" value="4532 8910 4421 8890"
+          class="w-full bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" placeholder="MM/YY" value="09/29"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
+          <input type="password" placeholder="CVV" value="842"
+            class="bg-[#0b0e17] border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+      </div>
+    `;
+  }
+}
+
+function pickGateway(name, btnEl) {
+  selectedGatewayMethod = name;
+  document.querySelectorAll('.gw-pill').forEach(el => {
+    el.classList.remove('border-2', 'border-cyan-400', 'bg-cyan-500/20');
+    el.classList.add('border', 'border-slate-700');
+  });
+  btnEl.classList.remove('border', 'border-slate-700');
+  btnEl.classList.add('border-2', 'border-cyan-400', 'bg-cyan-500/20');
+}
+
+function processUniversalOrder() {
+  if (cart.length === 0) {
+    showToast('Add at least one electro product to checkout!', '⚠️');
+    return;
+  }
+
+  const { count, usdTotal } = getCartTotals();
+  const orderId = `VS-${Math.floor(100000 + Math.random() * 900000)}`;
+  const customerName = document.getElementById('shipName').value || 'Valued Buyer';
+  const address = document.getElementById('shipAddress').value || 'Global Express Hub';
+
+  confirmedOrders.unshift({
+    orderId,
+    date: new Date().toLocaleString(),
+    itemsCount: count,
+    totalFormatted: formatPrice(usdTotal),
+    gateway: selectedGatewayMethod,
+    customerName,
+    address,
+    items: cart.map(c => `${c.qty}x ${c.product.title}`)
+  });
+
+  document.getElementById('navOrdersCount').textContent = confirmedOrders.length;
+  cart = [];
+  renderCartUI();
+  toggleCartDrawer(false);
+  openOrdersHistoryModal();
+  showToast(`Payment Approved via ${selectedGatewayMethod}! Order #${orderId}`, '✅');
+}
+
+/**
+ * ============================================================================
+ * MODALS: 1,000 CHANNELS EXPLORER, 10,000 PRODUCTS VAULT & ORDERS RECEIPTS
+ * ============================================================================
+ */
+let selectedModalChannelId = 'ch-1';
+
+function openChannelsModal() {
+  document.getElementById('channelsModal').classList.remove('hidden');
+  renderChannelsModalGrid();
+  inspectModalChannel(selectedModalChannelId);
+}
+
+function closeChannelsModal() {
+  document.getElementById('channelsModal').classList.add('hidden');
+}
+
+function inspectCurrentChannel() {
+  selectedModalChannelId = activeVideo.channelId;
+  openChannelsModal();
+}
+
+function renderChannelsModalGrid() {
+  const q = (document.getElementById('channelModalSearch').value || '').trim().toLowerCase();
+  const list = q
+    ? CHANNELS.filter(c => c.name.toLowerCase().includes(q) || c.primaryCategory.toLowerCase().includes(q))
+    : CHANNELS;
+
+  const slice = list.slice(0, 80); // Render top 80 matching channels smoothly
+  document.getElementById('channelsDirectoryList').innerHTML = slice.map(ch => {
+    const isSel = ch.id === selectedModalChannelId;
+    return `
+      <div onclick="inspectModalChannel('${ch.id}')"
+        class="p-2.5 rounded-xl border cursor-pointer transition flex items-center gap-2.5 ${
+          isSel ? 'bg-cyan-500/15 border-cyan-400' : 'bg-[#141a29] hover:bg-[#1a2236] border-slate-800'
+        }">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-xs text-slate-950 shrink-0"
+          style="background: linear-gradient(135deg, hsl(${ch.hue}, 80%, 55%), #f59e0b);">
+          ${ch.initials}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-white truncate">${ch.name} ✔</div>
+          <div class="text-[10px] text-slate-400">${ch.subscribers} subs • <span class="text-cyan-300 font-semibold">${ch.videoIds.length} videos</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function inspectModalChannel(channelId) {
+  selectedModalChannelId = channelId;
+  renderChannelsModalGrid();
+  const ch = CHANNELS.find(c => c.id === channelId) || CHANNELS[0];
+  const chVideos = ch.videoIds.map(vidId => VIDEOS.find(v => v.id === vidId)).filter(Boolean);
+
+  document.getElementById('selectedChannelShowcasePane').innerHTML = `
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center font-extrabold text-slate-950"
+            style="background: linear-gradient(135deg, hsl(${ch.hue}, 80%, 55%), #f59e0b);">
+            ${ch.initials}
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">${ch.name} <span class="text-cyan-400 text-xs">✔ Official Brand</span></h3>
+            <p class="text-xs text-slate-400">Channel #${ch.index} of 1,000 • ${ch.subscribers} Subscribers • ${chVideos.length} Product Videos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        ${chVideos.map(v => `
+          <div class="p-3 rounded-xl bg-[#141a29] border border-slate-800 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-white truncate">${v.title}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${v.mainProduct.title} • <span class="text-amber-300 font-bold">${formatPrice(v.mainProduct.price)}</span></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="selectVideoById('${v.id}'); closeChannelsModal();" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-bold text-xs transition">
+                ▶ Watch
+              </button>
+              <button onclick="addToCart('${v.mainProduct.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-bold text-xs transition">
+                + Buy
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function openCatalogModal() {
+  document.getElementById('catalogModal').classList.remove('hidden');
+  renderCatalogModalGrid();
+}
+
+function closeCatalogModal() {
+  document.getElementById('catalogModal').classList.add('hidden');
+}
+
+function renderCatalogModalGrid() {
+  const q = (document.getElementById('catalogModalSearch').value || '').trim().toLowerCase();
+  const list = q
+    ? PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.brandName.toLowerCase().includes(q))
+    : PRODUCTS;
+
+  const slice = list.slice(0, 60);
+  document.getElementById('catalogProductsGrid').innerHTML = slice.map(p => `
+    <div class="p-3 rounded-xl bg-[#141a29] border border-slate-800 flex flex-col justify-between gap-2">
+      <div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+          <span class="font-mono text-cyan-400">${p.sku}</span>
+          <span>★ ${p.rating}</span>
+        </div>
+        <h4 class="text-xs font-bold text-white line-clamp-2">${p.title}</h4>
+        <p class="text-[10px] text-slate-400 mt-1">${p.specs.slice(0, 2).join(' • ')}</p>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+        <span class="text-sm font-extrabold text-amber-300">${formatPrice(p.price)}</span>
+        <button onclick="addToCart('${p.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">
+          + Add to Bag
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openOrdersHistoryModal() {
+  document.getElementById('ordersModal').classList.remove('hidden');
+  const container = document.getElementById('ordersHistoryList');
+  if (confirmedOrders.length === 0) {
+    container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No orders placed yet. Watch any showcase video and click <strong>Buy Now</strong>!</div>`;
+    return;
+  }
+  container.innerHTML = confirmedOrders.map(ord => `
+    <div class="p-3.5 rounded-xl bg-[#141a29] border border-emerald-500/40 space-y-1.5 text-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-emerald-400">✔ Order ${ord.orderId}</span>
+        <span class="text-[11px] text-slate-400">${ord.date}</span>
+      </div>
+      <div class="text-slate-200 font-semibold">${ord.items.join(', ')}</div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
+        <span>Paid via <strong class="text-cyan-300">${ord.gateway}</strong></span>
+        <span class="text-sm font-extrabold text-amber-300">${ord.totalFormatted}</span>
+      </div>
+      <div class="text-[10px] text-slate-500">Delivering to: ${ord.customerName} — ${ord.address}</div>
+    </div>
+  `).join('');
+}
+
+function closeOrdersModal() {
+  document.getElementById('ordersModal').classList.add('hidden');
+}
+
+let toastTimer = null;
+function showToast(msg, icon = '⚡') {
+  const banner = document.getElementById('toastBanner');
+  document.getElementById('toastMessage').textContent = msg;
+  document.getElementById('toastIcon').textContent = icon;
+  banner.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+}
+
+// Search Input Debounce
+const searchInput = document.getElementById('globalSearchInput');
+const clearBtn = document.getElementById('clearSearchBtn');
+searchInput.addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  clearBtn.classList.toggle('hidden', !searchQuery);
+  currentPage = 1;
+  applyFiltersAndRender();
+});
+clearBtn.addEventListener('click', () => {
+  searchQuery = '';
+  searchInput.value = '';
+  clearBtn.classList.add('hidden');
+  currentPage = 1;
+  applyFiltersAndRender();
+});
+
+// Boot Application
+window.onload = function() {
+  renderCategoryPills();
+  applyFiltersAndRender();
+  renderActiveVideoStage();
+  renderCartUI();
+  resizeVideoCanvas();
+  requestAnimationFrame(animationLoop);
+};
+</script>
+</body>
+</html>
